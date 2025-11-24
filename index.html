@@ -1,0 +1,3647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tepthida - Premium Image Gallery</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        :root {
+            --primary-color: #6C63FF;
+            --primary-light: #8A85FF;
+            --secondary-color: #2C2C54;
+            --accent-color: #FF6584;
+            --light-color: #F7F7FF;
+            --dark-color: #1A1A2E;
+            --text-color: #333344;
+            --text-light: #888899;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --shadow-hover: 0 15px 40px rgba(0, 0, 0, 0.12);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            --gradient: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--light-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 28px;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            font-size: 1rem;
+            box-shadow: 0 6px 15px rgba(108, 99, 255, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: 0.5s;
+        }
+
+        .btn:hover:before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(108, 99, 255, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            box-shadow: none;
+        }
+
+        .btn-outline:hover {
+            background: var(--gradient);
+            color: white;
+            transform: translateY(-5px);
+        }
+
+        .section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--secondary-color);
+            font-family: 'Montserrat', sans-serif;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 5px;
+            background: var(--gradient);
+            border-radius: 5px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            font-size: 1.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+            position: relative;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .auth-buttons {
+            display: flex;
+            align-items: center;
+        }
+
+        .auth-buttons .btn {
+            margin-left: 15px;
+            font-size: 0.9rem;
+            padding: 10px 20px;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--secondary-color);
+        }
+
+        /* Mobile Menu Styles */
+        .mobile-menu {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 80%;
+            max-width: 400px;
+            height: 100vh;
+            background: white;
+            z-index: 2000;
+            box-shadow: -5px 0 30px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+            padding: 80px 30px 30px;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+
+        .mobile-menu.active {
+            right: 0;
+        }
+
+        .mobile-menu-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1999;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        .mobile-menu-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mobile-menu .nav-links {
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 30px;
+        }
+
+        .mobile-menu .nav-links li {
+            margin: 0 0 20px 0;
+        }
+
+        .mobile-menu .nav-links a {
+            font-size: 1.2rem;
+            padding: 10px 0;
+            display: block;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .mobile-menu .auth-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .mobile-menu .auth-buttons .btn {
+            margin: 0;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .mobile-menu-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 1.5rem;
+            background: none;
+            border: none;
+            color: var(--secondary-color);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .mobile-menu-close:hover {
+            color: var(--primary-color);
+            transform: rotate(90deg);
+        }
+
+        .no-scroll {
+            overflow: hidden;
+        }
+
+        /* Page Content */
+        .page-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .page-content.active {
+            display: block;
+        }
+
+        /* Home Page */
+        .hero {
+            background: linear-gradient(135deg, #6C63FF 0%, #8A85FF 50%, #2C2C54 100%);
+            color: white;
+            padding: 180px 0 120px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" preserveAspectRatio="none"><polygon fill="rgba(255,255,255,0.05)" points="0,0 1000,800 0,1000"/></svg>');
+            background-size: cover;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            font-weight: 800;
+            font-family: 'Montserrat', sans-serif;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .search-box {
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 18px 25px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+
+        .search-box input:focus {
+            outline: none;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+            transform: translateY(-3px);
+        }
+
+        .search-box button {
+            position: absolute;
+            right: 5px;
+            top: 5px;
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 13px 25px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            box-shadow: 0 5px 15px rgba(255, 101, 132, 0.4);
+        }
+
+        .search-box button:hover {
+            background: #ff4d73;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 101, 132, 0.5);
+        }
+
+        .trending-tags {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 30px;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+
+        .trending-tags span {
+            margin: 0 10px 10px;
+            padding: 8px 18px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 30px;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            cursor: pointer;
+            backdrop-filter: blur(5px);
+        }
+
+        .trending-tags span:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-3px);
+        }
+
+        /* Floating Elements */
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            overflow: hidden;
+            z-index: 0;
+        }
+
+        .floating-element {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            animation: float 20s infinite linear;
+        }
+
+        .floating-element:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            top: 10%;
+            left: 10%;
+            animation-duration: 25s;
+        }
+
+        .floating-element:nth-child(2) {
+            width: 120px;
+            height: 120px;
+            top: 70%;
+            left: 80%;
+            animation-duration: 30s;
+        }
+
+        .floating-element:nth-child(3) {
+            width: 60px;
+            height: 60px;
+            top: 20%;
+            left: 85%;
+            animation-duration: 20s;
+        }
+
+        .floating-element:nth-child(4) {
+            width: 100px;
+            height: 100px;
+            top: 80%;
+            left: 15%;
+            animation-duration: 35s;
+        }
+
+        /* Categories Section */
+        .categories {
+            background-color: white;
+            position: relative;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .category-card {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            height: 250px;
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            transform: translateY(-15px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .category-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .category-card:hover img {
+            transform: scale(1.1);
+        }
+
+        .category-card .overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            color: white;
+            padding: 25px;
+            transform: translateY(10px);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .category-card:hover .overlay {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .category-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        /* Featured Images Section */
+        .featured-images {
+            background-color: #f5f7ff;
+            position: relative;
+        }
+
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 50px;
+        }
+
+        .filter-btn {
+            padding: 10px 25px;
+            margin: 0 8px 10px;
+            background-color: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .filter-btn:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: var(--gradient);
+            transition: var(--transition);
+            z-index: -1;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            color: white;
+            border-color: var(--primary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(108, 99, 255, 0.2);
+        }
+
+        .filter-btn.active:before, .filter-btn:hover:before {
+            width: 100%;
+        }
+
+        .images-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .image-card {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            background-color: white;
+            transition: var(--transition);
+            position: relative;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .image-card:nth-child(1) { animation-delay: 0.1s; }
+        .image-card:nth-child(2) { animation-delay: 0.2s; }
+        .image-card:nth-child(3) { animation-delay: 0.3s; }
+        .image-card:nth-child(4) { animation-delay: 0.4s; }
+        .image-card:nth-child(5) { animation-delay: 0.5s; }
+        .image-card:nth-child(6) { animation-delay: 0.6s; }
+
+        .image-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .image-card img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            display: block;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .image-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .image-info {
+            padding: 20px;
+        }
+
+        .image-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .image-meta {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .image-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+        }
+
+        .image-actions button {
+            background: none;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            font-weight: 500;
+        }
+
+        .image-actions button i {
+            margin-right: 8px;
+            font-size: 1.1rem;
+        }
+
+        .image-actions button:hover {
+            color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        .image-actions .download-btn:hover {
+            color: var(--accent-color);
+        }
+
+        .load-more-container {
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        /* Explore Page */
+        .explore-header {
+            background: linear-gradient(135deg, #6C63FF 0%, #8A85FF 100%);
+            color: white;
+            padding: 150px 0 80px;
+            text-align: center;
+        }
+
+        .explore-filters {
+            background: white;
+            padding: 30px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .filter-options {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .filter-group {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .filter-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+            color: var(--secondary-color);
+        }
+
+        .filter-group select, .filter-group input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .filter-group select:focus, .filter-group input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(108, 99, 255, 0.2);
+        }
+
+        /* About Page */
+        .about-hero {
+            background: linear-gradient(135deg, #2C2C54 0%, #6C63FF 100%);
+            color: white;
+            padding: 150px 0 80px;
+            text-align: center;
+        }
+
+        .about-content {
+            background: white;
+            padding: 80px 0;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .about-card {
+            background: white;
+            border-radius: 15px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .about-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .about-card i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .about-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+        }
+
+        .team-section {
+            background: #f5f7ff;
+            padding: 80px 0;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 30px;
+            margin: 80px;
+        }
+
+        .team-member {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .team-member:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .team-member img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+        }
+
+        .member-info {
+            padding: 25px;
+        }
+
+        .member-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 5px;
+            color: var(--secondary-color);
+        }
+
+        .member-info p {
+            color: var(--text-light);
+            margin-bottom: 15px;
+        }
+
+        /* Contact Page */
+        .contact-hero {
+            background: linear-gradient(135deg, #FF6584 0%, #6C63FF 100%);
+            color: white;
+            padding: 150px 0 80px;
+            text-align: center;
+        }
+
+        .contact-content {
+            background: white;
+            padding: 80px 0;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .contact-item i {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            background: #f0f0ff;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .contact-details h3 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--secondary-color);
+        }
+
+        /* Enhanced Form Styles */
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--secondary-color);
+        }
+
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+            background-color: #fff;
+        }
+
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 2px rgba(108, 99, 255, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(108, 99, 255, 0.1);
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .form-group.success input,
+        .form-group.success textarea,
+        .form-group.success select {
+            border-color: #4CAF50;
+            box-shadow: 0 0 0 2px rgba(76, 175, 80, 0.2);
+        }
+
+        .form-group.error input,
+        .form-group.error textarea,
+        .form-group.error select {
+            border-color: #FF6584;
+            box-shadow: 0 0 0 2px rgba(255, 101, 132, 0.2);
+        }
+
+        .error-message {
+            color: #FF6584;
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .form-group.error .error-message {
+            display: block;
+        }
+
+        .success-message {
+            color: #4CAF50;
+            font-size: 0.85rem;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .form-group.success .success-message {
+            display: block;
+        }
+
+        /* Password Input Container */
+        .password-input-container {
+            position: relative;
+        }
+
+        /* Password Toggle */
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 15px;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .password-toggle:hover {
+            color: var(--primary-color);
+        }
+
+        /* Enhanced Password Strength */
+        .password-strength {
+            margin-top: 10px;
+        }
+
+        .strength-bar {
+            height: 5px;
+            background-color: #f0f0f0;
+            border-radius: 5px;
+            margin-bottom: 5px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .strength-fill {
+            height: 100%;
+            width: 0%;
+            border-radius: 5px;
+            transition: var(--transition);
+        }
+
+        .strength-text {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+
+        .strength-requirements {
+            margin-top: 10px;
+            font-size: 0.8rem;
+        }
+
+        .requirement {
+            display: flex;
+            align-items: center;
+            margin-bottom: 5px;
+            color: var(--text-light);
+        }
+
+        .requirement i {
+            margin-right: 5px;
+            font-size: 0.7rem;
+        }
+
+        .requirement.met {
+            color: #4CAF50;
+        }
+
+        .requirement.unmet {
+            color: var(--text-light);
+        }
+
+        /* Form Submission States */
+        .form-submitting {
+            position: relative;
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        .form-submitting::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+        }
+
+        .submit-btn {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-btn .btn-text {
+            transition: var(--transition);
+        }
+
+        .submit-btn .loading-spinner {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 20px;
+            height: 20px;
+            border: 2px solid transparent;
+            border-top: 2px solid white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .submit-btn.loading .btn-text {
+            opacity: 0;
+        }
+
+        .submit-btn.loading .loading-spinner {
+            opacity: 1;
+        }
+
+        @keyframes spin {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        /* Form Success State */
+        .form-success {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .form-success i {
+            font-size: 4rem;
+            color: #4CAF50;
+            margin-bottom: 20px;
+        }
+
+        .form-success h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--secondary-color);
+        }
+
+        /* Enhanced Checkbox */
+        .checkbox-container {
+            display: flex;
+            align-items: flex-start;
+            position: relative;
+            padding-left: 30px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            user-select: none;
+            color: var(--text-color);
+            margin-bottom: 15px;
+        }
+
+        .checkbox-container input {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+            height: 0;
+            width: 0;
+        }
+
+        .checkmark {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 20px;
+            width: 20px;
+            background-color: #f0f0f0;
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+
+        .checkbox-container:hover input ~ .checkmark {
+            background-color: #e0e0e0;
+        }
+
+        .checkbox-container input:checked ~ .checkmark {
+            background-color: var(--primary-color);
+        }
+
+        .checkmark:after {
+            content: "";
+            position: absolute;
+            display: none;
+        }
+
+        .checkbox-container input:checked ~ .checkmark:after {
+            display: block;
+        }
+
+        .checkbox-container .checkmark:after {
+            left: 7px;
+            top: 3px;
+            width: 5px;
+            height: 10px;
+            border: solid white;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+
+        .terms-checkbox a {
+            color: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .terms-checkbox a:hover {
+            color: var(--primary-light);
+        }
+
+        /* Contact Form */
+        .contact-form {
+            background: #f9f9ff;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        /* Dashboard Page */
+        .dashboard-hero {
+            background: linear-gradient(135deg, #2C2C54 0%, #8A85FF 100%);
+            color: white;
+            padding: 150px 0 80px;
+        }
+
+        .dashboard-content {
+            background: white;
+            padding: 80px 0;
+        }
+
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .stat-card i {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .stat-card h3 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--secondary-color);
+        }
+
+        .stat-card p {
+            color: var(--text-light);
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 30px;
+        }
+
+        .dashboard-sidebar {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            height: fit-content;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 15px;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            border-radius: 8px;
+            transition: var(--transition);
+            color: var(--text-color);
+        }
+
+        .sidebar-menu a i {
+            margin-right: 10px;
+            font-size: 1.2rem;
+            color: var(--primary-color);
+        }
+
+        .sidebar-menu a:hover, .sidebar-menu a.active {
+            background: #f0f0ff;
+            color: var(--primary-color);
+        }
+
+        .dashboard-main {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .upload-area {
+            border: 2px dashed #e0e0e0;
+            border-radius: 15px;
+            padding: 60px 30px;
+            text-align: center;
+            transition: var(--transition);
+            margin-bottom: 30px;
+        }
+
+        .upload-area:hover {
+            border-color: var(--primary-color);
+            background: #f9f9ff;
+        }
+
+        .upload-area i {
+            font-size: 3rem;
+            color: var(--primary-light);
+            margin-bottom: 20px;
+        }
+
+        .upload-area h3 {
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            background: linear-gradient(135deg, #f5f7ff 0%, #eef1ff 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonials-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .testimonial-card {
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            padding: 40px;
+            margin: 20px;
+            position: relative;
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateX(50px);
+        }
+
+        .testimonial-card.active {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .testimonial-card:before {
+            content: """;
+            font-size: 6rem;
+            color: var(--primary-color);
+            opacity: 0.1;
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-family: Georgia, serif;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 25px;
+            line-height: 1.8;
+            font-size: 1.1rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+
+        .testimonial-author img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 20px;
+            border: 3px solid var(--primary-light);
+        }
+
+        .author-info h4 {
+            font-size: 1.2rem;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .author-info p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .testimonial-nav {
+            display: flex;
+            justify-content: center;
+            margin-top: 40px;
+        }
+
+        .testimonial-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #ddd;
+            margin: 0 8px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .testimonial-dot.active {
+            background: var(--primary-color);
+            transform: scale(1.3);
+        }
+
+        /* Image Modal Styles */
+        .image-modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            position: relative;
+            margin: auto;
+            display: block;
+            max-width: 90%;
+            max-height: 90%;
+            top: 50%;
+            transform: translateY(-50%);
+            animation: zoomIn 0.3s ease;
+        }
+
+        .modal-content img {
+            width: 100%;
+            height: auto;
+            max-height: 80vh;
+            object-fit: contain;
+            border-radius: 10px;
+            box-shadow: 0 10px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition);
+            z-index: 2001;
+        }
+
+        .close-modal:hover {
+            color: var(--accent-color);
+            transform: scale(1.2);
+        }
+
+        .modal-nav {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px;
+            transform: translateY(-50%);
+            z-index: 2001;
+        }
+
+        .modal-nav button {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            font-size: 30px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-nav button:hover {
+            background: var(--primary-color);
+            transform: scale(1.1);
+        }
+
+        .modal-caption {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            width: 100%;
+            text-align: center;
+            color: white;
+            font-size: 1.2rem;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+        }
+
+        /* Auth Modal Styles */
+        .auth-modal {
+            display: none;
+            position: fixed;
+            z-index: 3000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .auth-modal-content {
+            background-color: white;
+            margin: 5% auto;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+            animation: slideUp 0.4s ease;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .close-auth-modal {
+            position: absolute;
+            top: 20px;
+            right: 25px;
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: var(--transition);
+            z-index: 10;
+        }
+
+        .close-auth-modal:hover {
+            color: var(--accent-color);
+            transform: scale(1.1);
+        }
+
+        .auth-form {
+            padding: 40px;
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+        }
+
+        .auth-form h2 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: var(--secondary-color);
+            text-align: center;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .auth-form p {
+            text-align: center;
+            margin-bottom: 30px;
+            color: var(--text-light);
+        }
+
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .forgot-password {
+            color: var(--primary-color);
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .forgot-password:hover {
+            color: var(--primary-light);
+        }
+
+        /* Social Auth Buttons */
+        .auth-divider {
+            display: flex;
+            align-items: center;
+            margin: 25px 0;
+        }
+
+        .auth-divider::before,
+        .auth-divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .auth-divider span {
+            padding: 0 15px;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .social-auth {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .social-btn {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .social-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .google-btn:hover {
+            border-color: #DB4437;
+            color: #DB4437;
+        }
+
+        .facebook-btn:hover {
+            border-color: #4267B2;
+            color: #4267B2;
+        }
+
+        .auth-switch {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.95rem;
+        }
+
+        .auth-switch a {
+            color: var(--primary-color);
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .auth-switch a:hover {
+            color: var(--primary-light);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 80px 0 20px;
+            position: relative;
+        }
+
+        .footer-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-col h3 {
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 15px;
+            font-weight: 700;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .footer-col h3:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--primary-color);
+        }
+
+        .footer-col p {
+            opacity: 0.7;
+            margin-bottom: 20px;
+            line-height: 1.8;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-col ul li a {
+            transition: var(--transition);
+            opacity: 0.7;
+            display: flex;
+            align-items: center;
+        }
+
+        .footer-col ul li a i {
+            margin-right: 10px;
+            font-size: 0.9rem;
+        }
+
+        .footer-col ul li a:hover {
+            opacity: 1;
+            padding-left: 5px;
+            color: var(--primary-light);
+        }
+
+        .social-links {
+            display: flex;
+            margin-top: 25px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            margin-right: 15px;
+            transition: var(--transition);
+            font-size: 1.2rem;
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary-color);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.95rem;
+            opacity: 0.7;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            25% {
+                transform: translate(20px, 20px) rotate(90deg);
+            }
+            50% {
+                transform: translate(0, 40px) rotate(180deg);
+            }
+            75% {
+                transform: translate(-20px, 20px) rotate(270deg);
+            }
+            100% {
+                transform: translate(0, 0) rotate(360deg);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes zoomIn {
+            from { transform: translateY(-50%) scale(0.8); opacity: 0; }
+            to { transform: translateY(-50%) scale(1); opacity: 1; }
+        }
+
+        /* Scroll Animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 1200px) {
+            .section-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+            
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .dashboard-sidebar {
+                order: 2;
+            }
+            
+            .dashboard-main {
+                order: 1;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links, .auth-buttons {
+                display: none;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section {
+                padding: 80px 0;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .modal-nav {
+                padding: 0 10px;
+            }
+            
+            .modal-nav button {
+                width: 40px;
+                height: 40px;
+                font-size: 20px;
+            }
+            
+            .filter-options {
+                flex-direction: column;
+            }
+            
+            .auth-modal-content {
+                margin: 10% auto;
+                width: 95%;
+            }
+            
+            .auth-form {
+                padding: 30px 20px;
+            }
+            
+            .social-auth {
+                flex-direction: column;
+            }
+            
+            .contact-form {
+                padding: 30px 20px;
+            }
+            
+            .form-group input, .form-group textarea, .form-group select {
+                padding: 12px;
+            }
+            
+            .password-toggle {
+                top: 12px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                padding: 150px 0 100px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .search-box input {
+                padding: 15px 20px;
+            }
+            
+            .search-box button {
+                padding: 12px 20px;
+                font-size: 0.9rem;
+            }
+            
+            .close-modal {
+                top: 10px;
+                right: 15px;
+                font-size: 30px;
+            }
+            
+            .modal-caption {
+                font-size: 1rem;
+                padding: 5px;
+            }
+            
+            .dashboard-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#" class="logo" data-page="home">
+                <i class="fa-solid fa-heart"></i>
+                Tepthida
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="#" data-page="home">Home</a></li>
+                <li><a href="#" data-page="explore">Explore</a></li>
+                <li><a href="#" data-page="about">About</a></li>
+                <li><a href="#" data-page="contact">Contact</a></li>
+                <li><a href="#" data-page="dashboard">Dashboard</a></li>
+            </ul>
+            
+            <div class="auth-buttons">
+                <a href="#" class="btn btn-outline" id="signInBtn">Sign In</a>
+                <a href="#" class="btn" id="signUpBtn">Sign Up</a>
+            </div>
+            
+            <div class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu-overlay"></div>
+    <div class="mobile-menu">
+        <button class="mobile-menu-close">
+            <i class="fas fa-times"></i>
+        </button>
+        <ul class="nav-links">
+            <li><a href="#" data-page="home">Home</a></li>
+            <li><a href="#" data-page="explore">Explore</a></li>
+            <li><a href="#" data-page="about">About</a></li>
+            <li><a href="#" data-page="contact">Contact</a></li>
+            <li><a href="#" data-page="dashboard">Dashboard</a></li>
+        </ul>
+        <div class="auth-buttons">
+            <a href="#" class="btn btn-outline" id="mobileSignInBtn">Sign In</a>
+            <a href="#" class="btn" id="mobileSignUpBtn">Sign Up</a>
+        </div>
+    </div>
+
+    <!-- Home Page -->
+    <div id="home" class="page-content active">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="floating-elements">
+                <div class="floating-element"></div>
+                <div class="floating-element"></div>
+                <div class="floating-element"></div>
+                <div class="floating-element"></div>
+            </div>
+            
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Discover Millions of Memories with Your Images</h1>
+                    <p>Love isn’t about finding someone perfect; it’s about finding someone who makes you feel complete.</p>
+                    
+                    <div class="search-box">
+                        <input type="text" placeholder="Search for images, vectors, illustrations...">
+                        <button><i class="fas fa-search"></i> Search</button>
+                    </div>
+                    
+                    <div class="trending-tags">
+                        <span>Songha</span>
+                        <span>Ch'nas</span>
+                        <span>Pukae</span>
+                        <span>Steav</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories Section -->
+        <section class="section categories">
+            <div class="container">
+                <h2 class="section-title">Browse by Category</h2>
+                
+                <div class="categories-grid">
+                    <div class="category-card fade-in">
+                        <img src="img/IMG_6243.JPG" alt="Songha">
+                        <div class="overlay">
+                            <h3>Songha</h3>
+                        </div>
+                    </div>
+                    
+                    <div class="category-card fade-in">
+                        <img src="img/IMG_6244.JPG" alt="Ch'nas">
+                        <div class="overlay">
+                            <h3>Ch'nas</h3>
+                        </div>
+                    </div>
+                    
+                    <div class="category-card fade-in">
+                        <img src="img/IMG_6323.JPG" alt="Pukae">
+                        <div class="overlay">
+                            <h3>Pukae</h3>
+                        </div>
+                    </div>
+                    
+                    <div class="category-card fade-in">
+                        <img src="img/IMG_6420.JPG" alt="Steav">
+                        <div class="overlay">
+                            <h3>Steav</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Images Section -->
+        <section class="section featured-images">
+            <div class="container">
+                <h2 class="section-title">Featured Images</h2>
+                
+                <div class="filter-buttons">
+                    <button class="filter-btn active">All</button>
+                    <button class="filter-btn">Songha</button>
+                    <button class="filter-btn">Ch'nas</button>
+                    <button class="filter-btn">Pukae</button>
+                    <button class="filter-btn">Steav</button>
+                </div>
+                
+                <div class="images-grid">
+                    <!-- Image 1 -->
+                    <div class="image-card">
+                        <img src="img/IMG_6333.JPG" data-src="img/IMG_6333.JPG" data-title="Muk K'jork">
+                        <div class="image-info">    
+                            <h3>Muk K'jork</h3>
+                            <div class="image-meta">
+                                <span>Photography</span>
+                            </div>
+                            <div class="image-actions">
+                                <button><i class="far fa-heart"></i></button>
+                                <button class="download-btn"><i class="fas fa-download"></i> Download</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Image 2 -->
+                    <div class="image-card">
+                        <img src="img/IMG_6247.JPG" data-src="img/IMG_6247.JPG" data-title="Muk K'jork">
+                        <div class="image-info">
+                            <h3>Muk K'jork</h3>
+                            <div class="image-meta">
+                                <span>Photography</span>
+                            </div>
+                            <div class="image-actions">
+                                <button><i class="far fa-heart"></i></button>
+                                <button class="download-btn"><i class="fas fa-download"></i> Download</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Image 3 -->
+                    <div class="image-card">
+                        <img src="img/IMG_6246.JPG" data-src="img/IMG_6246.JPG" data-title="Tv Lg S'mot">
+                        <div class="image-info">
+                            <h3>Tv Lg S'mot</h3>
+                            <div class="image-meta">
+                                <span>Travel</span>
+                            </div>
+                            <div class="image-actions">
+                                <button><i class="far fa-heart"></i></button>
+                                <button class="download-btn"><i class="fas fa-download"></i> Download</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Image 4 -->
+                    <div class="image-card">
+                        <img src="img/IMG_6250.JPG" data-src="img/IMG_6250.JPG" data-title="Tv Der Lg">
+                        <div class="image-info">
+                            <h3>Tv Der Lg</h3>
+                            <div class="image-meta">
+                                <span>Photography</span>
+                            </div>
+                            <div class="image-actions">
+                                <button><i class="far fa-heart"></i></button>
+                                <button class="download-btn"><i class="fas fa-download"></i> Download</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Image 5 -->
+                    <div class="image-card">
+                        <img src="img/IMG_6325.JPG" alt="Coffee Shop" data-src="img/IMG_6325.JPG" data-title="Sra Muy Keo">
+                        <div class="image-info">
+                            <h3>Sra Muy Keo</h3>
+                            <div class="image-meta">
+                                <span>Lifestyle</span>
+                            </div>
+                            <div class="image-actions">
+                                <button><i class="far fa-heart"></i></button>
+                                <button class="download-btn"><i class="fas fa-download"></i> Download</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Image 6 -->
+                    <div class="image-card">
+                        <img src="img/IMG_6335.JPG" alt="Abstract Art" data-src="img/IMG_6335.JPG" data-title="Wear Glasses">
+                        <div class="image-info">
+                            <h3>Wear Glasses</h3>
+                            <div class="image-meta">
+                                <span>Photography</span>
+                            </div>
+                            <div class="image-actions">
+                                <button><i class="far fa-heart"></i></button>
+                                <button class="download-btn"><i class="fas fa-download"></i> Download</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="load-more-container">
+                    <a href="#" class="btn">Load More Images</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="section testimonials">
+            <div class="container">
+                <h2 class="section-title">What Our Users Say</h2>
+                
+                <div class="testimonials-container">
+                    <!-- Testimonial 1 -->
+                    <div class="testimonial-card active">
+                        <p class="testimonial-text">
+                            "My heart has been running a background process called 'thinking about you' since the day we met. The logs are clear: you make my whole system happier. So… ready to be the main user of my life?"
+                        </p>
+                        <div class="testimonial-author">
+                            <img src="img/photo1.jpg" alt="RONG Official">
+                            <div class="author-info">
+                                <h4>RONG Official</h4>
+                                <p>A Simple Person</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Testimonial 2 -->
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">
+                            "You're the only person who can access my heart without even needing a password. Total privilege granted. Let's commit our lives together—no rollback."
+                        </p>
+                        <div class="testimonial-author">
+                            <img src="img/photo2.jpg" alt="Mr. Chanrong">
+                            <div class="author-info">
+                                <h4>Mr. Chanrong</h4>
+                                <p>Mnus Thomda</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Testimonial 3 -->
+                    <div class="testimonial-card">
+                        <p class="testimonial-text">
+                            "Will you be the permanent upgrade to my life? Because ever since I met you, my heart's been running at 100% CPU. No bugs, no errors—just pure compatibility."
+                        </p>
+                        <div class="testimonial-author">
+                            <img src="img/photo3.jpg" alt="Vichet">
+                            <div class="author-info">
+                                <h4>Vichet</h4>
+                                <p>A Simple Person</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="testimonial-nav">
+                    <div class="testimonial-dot active"></div>
+                    <div class="testimonial-dot"></div>
+                    <div class="testimonial-dot"></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Explore Page -->
+    <div id="explore" class="page-content">
+        <section class="explore-header">
+            <div class="container">
+                <h1 class="section-title">Explore Our Collection</h1>
+                <p>Discover millions of high-quality images, vectors, and illustrations</p>
+                
+                <div class="search-box">
+                    <input type="text" placeholder="Search for images, vectors, illustrations...">
+                    <button><i class="fas fa-search"></i> Search</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="explore-filters">
+            <div class="container">
+                <div class="filter-options">
+                    <div class="filter-group">
+                        <label for="category">Category</label>
+                        <select id="category">
+                            <option value="">All Categories</option>
+                            <option value="nature">Songha</option>
+                            <option value="business">Ch'nas</option>
+                            <option value="technology">Pukae</option>
+                            <option value="travel">Steav</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="orientation">Orientation</label>
+                        <select id="orientation">
+                            <option value="">Any Orientation</option>
+                            <option value="landscape">Landscape</option>
+                            <option value="portrait">Portrait</option>
+                            <option value="square">Square</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="color">Color</label>
+                        <select id="color">
+                            <option value="">Any Color</option>
+                            <option value="red">Red</option>
+                            <option value="blue">Blue</option>
+                            <option value="green">Green</option>
+                            <option value="yellow">Yellow</option>
+                            <option value="black">Black & White</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label for="sort">Sort By</label>
+                        <select id="sort">
+                            <option value="popular">Most Popular</option>
+                            <option value="newest">Newest</option>
+                            <option value="downloads">Most Downloaded</option>
+                            <option value="random">Random</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section featured-images">
+            <div class="container">
+                <div class="images-grid">
+                    <!-- Repeat the image cards from home page or add more -->
+                    <div class="image-card">
+                        <img src="img/IMG_6315.JPG" alt="Songha" data-src="img/IMG_6315.JPG" data-title="Sra Muy Keo">
+                        <div class="image-info">
+                            <h3>Sra Muy Keo</h3>
+                            <div class="image-meta">
+                                <span>Lifestyle</span>
+                            </div>
+                            <div class="image-actions">
+                                <button><i class="far fa-heart"></i></button>
+                                <button class="download-btn"><i class="fas fa-download"></i> Download</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="image-card">
+                        <img src="img/IMG_6501.JPG" alt="Pukae" data-src="img/IMG_6501.JPG" data-title="Join Training">
+                        <div class="image-info">
+                            <h3>Join Training</h3>
+                            <div class="image-meta">
+                                <span>Work</span>
+                            </div>
+                            <div class="image-actions">
+                                <button><i class="far fa-heart"></i></button>
+                                <button class="download-btn"><i class="fas fa-download"></i> Download</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="image-card">
+                        <img src="img/IMG_6450.JPG" alt="Steav" data-src="img/IMG_6450.JPG" data-title="Steav Nv Pen Ng">
+                        <div class="image-info">
+                            <h3>Steav Nv Pen Ng</h3>
+                            <div class="image-meta">
+                                <span>Photography</span>
+                            </div>
+                            <div class="image-actions">
+                                <button><i class="far fa-heart"></i></button>
+                                <button class="download-btn"><i class="fas fa-download"></i> Download</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="image-card">
+                        <img src="img/IMG_6331.JPG" alt="Ch'nas" data-src="img/IMG_6331.JPG" data-title="Lerng Toch Nheb">
+                        <div class="image-info">
+                            <h3>Lerng Toch Nheb</h3>
+                            <div class="image-meta">
+                                <span>Photography</span>
+                            </div>
+                            <div class="image-actions">
+                                <button><i class="far fa-heart"></i></button>
+                                <button class="download-btn"><i class="fas fa-download"></i> Download</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="image-card">
+                        <img src="img/IMG_6513.JPG" alt="Songha" data-src="img/IMG_6513.JPG" data-title="P'yat Klun">
+                        <div class="image-info">
+                            <h3>P'yat Klun</h3>
+                            <div class="image-meta">
+                                <span>Photography</span>
+                            </div>
+                            <div class="image-actions">
+                                <button><i class="far fa-heart"></i></button>
+                                <button class="download-btn"><i class="fas fa-download"></i> Download</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="image-card">
+                        <img src="img/IMG_6518.JPG" alt="Steav" data-src="img/IMG_6518.JPG" data-title="J'muy B P'o">
+                        <div class="image-info">
+                            <h3>J'muy B P'o</h3>
+                            <div class="image-meta">
+                                <span>Photography<span>
+                            </div>
+                            <div class="image-actions">
+                                <button><i class="far fa-heart"></i></button>
+                                <button class="download-btn"><i class="fas fa-download"></i> Download</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="image-card">
+                        <img src="img/IMG_6474.JPG" alt="Steav" data-src="img/IMG_6474.JPG" data-title="Mer Ey">
+                        <div class="image-info">
+                            <h3>Mer Ey</h3>
+                            <div class="image-meta">
+                                <span>Photography<span>
+                            </div>
+                            <div class="image-actions">
+                                <button><i class="far fa-heart"></i></button>
+                                <button class="download-btn"><i class="fas fa-download"></i> Download</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="image-card">
+                        <img src="img/IMG_6521.JPG" alt="Pukae" data-src="img/IMG_6521.JPG" data-title="O Pg Focus">
+                        <div class="image-info">
+                            <h3>O Pg Focus</h3>
+                            <div class="image-meta">
+                                <span>Photography<span>
+                            </div>
+                            <div class="image-actions">
+                                <button><i class="far fa-heart"></i></button>
+                                <button class="download-btn"><i class="fas fa-download"></i> Download</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="image-card">
+                        <img src="img/IMG_6450.JPG" alt="Songha" data-src="img/IMG_6450.JPG" data-title="Songha Heh B">
+                        <div class="image-info">
+                            <h3>Songha Heh B</h3>
+                            <div class="image-meta">
+                                <span>Photography<span>
+                            </div>
+                            <div class="image-actions">
+                                <button><i class="far fa-heart"></i></button>
+                                <button class="download-btn"><i class="fas fa-download"></i> Download</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="image-card">
+                        <img src="img/IMG_6340.JPG" alt="Songha" data-src="img/IMG_6340.JPG" data-title="Ah Nhem Rk B">
+                        <div class="image-info">
+                            <h3>Ah Nhem Rk B</h3>
+                            <div class="image-meta">
+                                <span>Photography<span> 
+                            </div>
+                            <div class="image-actions">
+                                <button><i class="far fa-heart"></i></button>
+                                <button class="download-btn"><i class="fas fa-download"></i> Download</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="image-card">
+                        <img src="img/IMG_6484.JPG" alt="Steav" data-src="img/IMG_6484.JPG" data-title="Kal O Penh Steav">
+                        <div class="image-info">
+                            <h3>Kal O Penh Steav</h3>
+                            <div class="image-meta">
+                                <span>Photography<span>
+                            </div>
+                            <div class="image-actions">
+                                <button><i class="far fa-heart"></i></button>
+                                <button class="download-btn"><i class="fas fa-download"></i> Download</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="image-card">
+                        <img src="img/IMG_6444.JPG" alt="Songha" data-src="img/IMG_6444.JPG" data-title="Sl Tae B">
+                        <div class="image-info">
+                            <h3>Sl Tae B</h3>
+                            <div class="image-meta">
+                                <span>Photography<span>
+                            </div>
+                            <div class="image-actions">
+                                <button><i class="far fa-heart"></i></button>
+                                <button class="download-btn"><i class="fas fa-download"></i> Download</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="load-more-container">
+                    <a href="#" class="btn">Load More Images</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- About Page -->
+    <div id="about" class="page-content">
+        <section class="about-hero">
+            <div class="container">
+                <h1 class="section-title">About Tepthida</h1>
+                <p>I made this for my beautiful Tepthida!</p>
+            </div>
+        </section>
+
+        <section class="about-content">
+            <div class="container">
+                <div class="about-grid">
+                    <div class="about-card">
+                        <i class="fas fa-rocket"></i>
+                        <h3>Our Mission</h3>
+                        <p>To create a magical, unforgettable moment that celebrates our love and marks the beginning of our forever.
+Our mission is to express the depth of my feelings in a way that is heartfelt, sincere, and uniquely "us."</p>
+                    </div>
+                    
+                    <div class="about-card">
+                        <i class="fas fa-eye"></i>
+                        <h3>Our Vision</h3>
+                        <p>To build a future filled with love, laughter, and endless support for one another.
+My vision is a lifetime partnership where we grow together, cherish every moment, and turn our dreams into reality.</p>
+                    </div>
+                    
+                    <div class="about-card">
+                        <i class="fas fa-heart"></i>
+                        <h3>Our Values</h3>
+                        <p>Love, trust, honesty, and commitment are at the heart of our journey.
+We believe in choosing each other every day, supporting each other's dreams, and creating a life full of joy and connection.</p>
+                    </div>
+                </div>
+                
+                <div class="about-text" style="margin-top: 60px; text-align: center; max-width: 800px; margin-left: auto; margin-right: auto;">
+                    <h2 style="font-size: 2rem; margin-bottom: 20px; color: var(--secondary-color);">Our Story</h2>
+                    <p style="font-size: 1.1rem; line-height: 1.8; color: var(--text-light);">
+                        Our story began the moment our paths crossed, changing my life in ways I never expected. 
+                        What started as simple conversations slowly grew into something real, deep, and beautiful. 
+                    </p>
+                    <p style="font-size: 1.1rem; line-height: 1.8; color: var(--text-light); margin-top: 20px;">
+                        Every laugh, every moment, and every memory we've created has shaped a love I never want to lose.
+                        I'm ready to push the biggest update of my life: a forever commit with you.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="team-section">
+            <div class="container">
+                <h2 class="section-title">Just You And Me</h2>
+                
+                <div class="team-grid">
+                    <div class="team-member">
+                        <img src="img/IMG_6332.JPG" alt="You">
+                        <div class="member-info">
+                            <h3>Tepthida</h3>
+                            <p>Tepthida</p>
+                            <p>An angel in human form—soft, kind, and heaven-sent.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="team-member">
+                        <img src="img/photo1.jpg" alt="Me">
+                        <div class="member-info">
+                            <h3>Mnus Thomda</h3>
+                            <p>A Simple Person</p>
+                            <p>Just a simple human with a warm heart.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Contact Page -->
+    <div id="contact" class="page-content">
+        <section class="contact-hero">
+            <div class="container">
+                <h1 class="section-title">Get In Touch</h1>
+                <p>I always waiting for your message!</p>
+            </div>
+        </section>
+
+        <section class="contact-content">
+            <div class="container">
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div class="contact-details">
+                                <h3>Location</h3>
+                                <p>Road To Your Heart</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <div class="contact-details">
+                                <h3>Phone Number</h3>
+                                <p>+855 69 981 924</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <div class="contact-details">
+                                <h3>Email Address</h3>
+                                <p>love@tepthida.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <i class="fas fa-clock"></i>
+                            <div class="contact-details">
+                                <h3>Working Hours</h3>
+                                <p>24/7</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-form">
+                        <h2 style="font-size: 1.8rem; margin-bottom: 30px; color: var(--secondary-color);">Send Us a Message</h2>
+                        
+                        <form id="contactForm">
+                            <div class="form-group">
+                                <label for="name">Your Name</label>
+                                <input type="text" id="name" required>
+                                <div class="error-message">Please enter your name</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" required>
+                                <div class="error-message">Please enter a valid email address</div>
+                                <div class="success-message">Email address is valid</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="subject">Subject</label>
+                                <select id="subject" required>
+                                    <option value="">Select a subject</option>
+                                    <option value="general">General Inquiry</option>
+                                    <option value="support">Technical Support</option>
+                                    <option value="partnership">Partnership</option>
+                                    <option value="other">Other</option>
+                                </select>
+                                <div class="error-message">Please select a subject</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="message">Your Message</label>
+                                <textarea id="message" required></textarea>
+                                <div class="error-message">Please enter your message</div>
+                            </div>
+                            
+                            <button type="submit" class="btn submit-btn" style="width: 100%;">
+                                <span class="btn-text">Send Message</span>
+                                <div class="loading-spinner"></div>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Dashboard Page -->
+    <div id="dashboard" class="page-content">
+        <section class="dashboard-hero">
+            <div class="container">
+                <h1 class="section-title">Your Dashboard</h1>
+                <p>Manage your account, uploads, and preferences</p>
+            </div>
+        </section>
+
+        <section class="dashboard-content">
+            <div class="container">
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <i class="fas fa-images"></i>
+                        <h3>1,629</h3>
+                        <p>Total Downloads</p>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <i class="fas fa-heart"></i>
+                        <h3>123</h3>
+                        <p>Liked Images</p>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <i class="fas fa-upload"></i>
+                        <h3>20</h3>
+                        <p>Your Uploads</p>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <i class="fas fa-users"></i>
+                        <h3>12</h3>
+                        <p>Following</p>
+                    </div>
+                </div>
+                
+                <div class="dashboard-grid">
+                    <div class="dashboard-sidebar">
+                        <ul class="sidebar-menu">
+                            <li><a href="#" class="dashboard-tab active" data-tab="overview"><i class="fas fa-chart-pie"></i> Overview</a></li>
+                            <li><a href="#" class="dashboard-tab" data-tab="uploads"><i class="fas fa-upload"></i> My Uploads</a></li>
+                            <li><a href="#" class="dashboard-tab" data-tab="collections"><i class="fas fa-folder"></i> Collections</a></li>
+                            <li><a href="#" class="dashboard-tab" data-tab="likes"><i class="fas fa-heart"></i> Liked Images</a></li>
+                            <li><a href="#" class="dashboard-tab" data-tab="account"><i class="fas fa-user"></i> Account Settings</a></li>
+                            <li><a href="#" class="dashboard-tab" data-tab="billing"><i class="fas fa-credit-card"></i> Billing</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="dashboard-main">
+                        <div id="overview" class="tab-content active">
+                            <h2 style="margin-bottom: 30px; color: var(--secondary-color);">Overview</h2>
+                            <p>Welcome back to your dashboard! Here's a summary of your recent activity.</p>
+                            
+                            <div class="upload-area">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <h3>Upload New Images</h3>
+                                <p>Drag and drop files here or click to browse</p>
+                                <button class="btn" style="margin-top: 20px;">Select Files</button>
+                            </div>
+                            
+                            <h3 style="margin: 40px 0 20px; color: var(--secondary-color);">Recent Activity</h3>
+                            <div style="background: #f9f9ff; padding: 20px; border-radius: 10px;">
+                                <p><i class="fas fa-download" style="color: var(--primary-color); margin-right: 10px;"></i> None</p>
+                            </div>
+                        </div>
+                        
+                        <div id="uploads" class="tab-content">
+                            <h2 style="margin-bottom: 30px; color: var(--secondary-color);">My Uploads</h2>
+                            <p>Manage the images you've uploaded to Tepthida.</p>
+                            
+                            <div class="images-grid" style="margin-top: 30px;">
+                                <div class="image-card">
+                                    <img src="img/IMG_6243.JPG" alt="Steav Nv Pen Ng" data-src="img/IMG_6243.JPG" data-title="Steav Nv Pen Ng">
+                                    <div class="image-info">
+                                        <h3>Steav Nv Pen Ng</h3>
+                                        <div class="image-meta">
+                                            <span>Uploaded: 1 week ago</span>
+                                            <span>Downloads: 67</span>
+                                        </div>
+                                        <div class="image-actions">
+                                            <button><i class="fas fa-edit"></i> Edit</button>
+                                            <button class="download-btn"><i class="fas fa-trash"></i> Delete</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                            </div>
+                        </div>
+                        
+                        <div id="collections" class="tab-content">
+                            <h2 style="margin-bottom: 30px; color: var(--secondary-color);">My Collections</h2>
+                            <p>Organize your favorite images into collections.</p>
+                            
+                            <div style="margin-top: 30px;">
+                                <button class="btn"><i class="fas fa-plus"></i> Create New Collection</button>
+                            </div>
+                            
+                            <div class="categories-grid" style="margin-top: 30px;">
+                                <div class="category-card">
+                                    <img src="img/IMG_6243.JPG" alt="Songha">
+                                    <div class="overlay">
+                                        <h3>Songha</h3>
+                                        <p>24 images</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="category-card">
+                                    <img src="img/IMG_6244.JPG" alt="Ch'nas">
+                                    <div class="overlay">
+                                        <h3>Ch'nas</h3>
+                                        <p>18 images</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="category-card">
+                                    <img src="img/IMG_6420.JPG" alt="Steav">
+                                    <div class="overlay">
+                                        <h3>Steav</h3>
+                                        <p>32 images</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div id="likes" class="tab-content">
+                            <h2 style="margin-bottom: 30px; color: var(--secondary-color);">Liked Images</h2>
+                            <p>Images you've liked will appear here for easy access.</p>
+                            
+                            <div class="images-grid" style="margin-top: 30px;">
+                                <!-- Add liked images here -->
+                            </div>
+                        </div>
+                        
+                        <div id="account" class="tab-content">
+                            <h2 style="margin-bottom: 30px; color: var(--secondary-color);">Account Settings</h2>
+                            <p>Manage your account information and preferences.</p>
+                            
+                            <form style="margin-top: 30px;">
+                                <div class="form-group">
+                                    <label for="fullName">Full Name</label>
+                                    <input type="text" id="fullName" value="Tepthida">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="userEmail">Email Address</label>
+                                    <input type="email" id="userEmail" value="love@tepthida.com">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="username">Username</label>
+                                    <input type="text" id="username" value="tepthida">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="bio">Bio</label>
+                                    <textarea id="bio">Waiting For You!</textarea>
+                                </div>
+                                
+                                <button type="submit" class="btn">Save Changes</button>
+                            </form>
+                        </div>
+                        
+                        <div id="billing" class="tab-content">
+                            <h2 style="margin-bottom: 30px; color: var(--secondary-color);">Billing Information</h2>
+                            <p>Manage your subscription and payment methods.</p>
+                            
+                            <div style="background: #f9f9ff; padding: 25px; border-radius: 10px; margin-top: 30px;">
+                                <h3 style="margin-bottom: 15px;">Current Plan: Pro</h3>
+                                <p>Your next billing date is: <strong>June 07, 2026</strong></p>
+                                <button class="btn" style="margin-top: 20px;">Change Plan</button>
+                            </div>
+                            
+                            <h3 style="margin: 40px 0 20px; color: var(--secondary-color);">Payment Method</h3>
+                            <div style="background: #f9f9ff; padding: 25px; border-radius: 10px;">
+                                <p><i class="fab fa-cc-visa" style="margin-right: 10px;"></i> Visa ending in 4242</p>
+                                <button class="btn btn-outline" style="margin-top: 15px;">Update Payment Method</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Auth Modal -->
+    <div id="authModal" class="auth-modal">
+        <div class="auth-modal-content">
+            <span class="close-auth-modal">&times;</span>
+            
+            <!-- Login Form -->
+            <div id="loginForm" class="auth-form active">
+                <h2>Welcome Back</h2>
+                <p>Sign in to your Tepthida account</p>
+                
+                <form id="loginFormElement">
+                    <div class="form-group">
+                        <label for="loginEmail">Email Address</label>
+                        <input type="email" id="loginEmail" placeholder="Enter your email" required>
+                        <div class="error-message">Please enter a valid email address</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <div class="password-input-container">
+                            <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                            <button type="button" class="password-toggle" id="loginPasswordToggle">
+                                <i class="far fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="error-message">Password must be at least 8 characters</div>
+                    </div>
+                    
+                    <div class="form-options">
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="rememberMe">
+                            <span class="checkmark"></span>
+                            Remember me
+                        </label>
+                        <a href="#" class="forgot-password">Forgot password?</a>
+                    </div>
+                    
+                    <button type="submit" class="btn submit-btn" style="width: 100%; margin-top: 20px;">
+                        <span class="btn-text">Sign In</span>
+                        <div class="loading-spinner"></div>
+                    </button>
+                </form>
+                
+                <div class="auth-divider">
+                    <span>or continue with</span>
+                </div>
+                
+                <div class="social-auth">
+                    <button class="social-btn google-btn">
+                        <i class="fab fa-google"></i> Google
+                    </button>
+                    <button class="social-btn facebook-btn">
+                        <i class="fab fa-facebook-f"></i> Facebook
+                    </button>
+                </div>
+                
+                <p class="auth-switch">Don't have an account? <a href="#" class="switch-to-register">Sign up</a></p>
+            </div>
+            
+            <!-- Register Form -->
+            <div id="registerForm" class="auth-form">
+                <h2>Join Tepthida</h2>
+                <p>Create your account to explore millions of images</p>
+                
+                <form id="registerFormElement">
+                    <div class="form-group">
+                        <label for="registerName">Full Name</label>
+                        <input type="text" id="registerName" placeholder="Enter your full name" required>
+                        <div class="error-message">Please enter your full name</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="registerEmail">Email Address</label>
+                        <input type="email" id="registerEmail" placeholder="Enter your email" required>
+                        <div class="error-message">Please enter a valid email address</div>
+                        <div class="success-message">Email address is valid</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="registerPassword">Password</label>
+                        <div class="password-input-container">
+                            <input type="password" id="registerPassword" placeholder="Create a password" required>
+                            <button type="button" class="password-toggle" id="registerPasswordToggle">
+                                <i class="far fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="password-strength">
+                            <div class="strength-bar">
+                                <div class="strength-fill"></div>
+                            </div>
+                            <span class="strength-text">Password strength: <span id="strengthValue">None</span></span>
+                            
+                            <div class="strength-requirements">
+                                <div class="requirement" id="req-length">
+                                    <i class="far fa-circle"></i>
+                                    <span>At least 8 characters</span>
+                                </div>
+                                <div class="requirement" id="req-uppercase">
+                                    <i class="far fa-circle"></i>
+                                    <span>One uppercase letter</span>
+                                </div>
+                                <div class="requirement" id="req-lowercase">
+                                    <i class="far fa-circle"></i>
+                                    <span>One lowercase letter</span>
+                                </div>
+                                <div class="requirement" id="req-number">
+                                    <i class="far fa-circle"></i>
+                                    <span>One number</span>
+                                </div>
+                                <div class="requirement" id="req-special">
+                                    <i class="far fa-circle"></i>
+                                    <span>One special character</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="registerConfirmPassword">Confirm Password</label>
+                        <div class="password-input-container">
+                            <input type="password" id="registerConfirmPassword" placeholder="Confirm your password" required>
+                            <button type="button" class="password-toggle" id="confirmPasswordToggle">
+                                <i class="far fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="error-message">Passwords do not match</div>
+                        <div class="success-message">Passwords match</div>
+                    </div>
+                    
+                    <label class="checkbox-container terms-checkbox">
+                        <input type="checkbox" id="acceptTerms" required>
+                        <span class="checkmark"></span>
+                        I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+                    </label>
+                    <div class="error-message" id="termsError">You must accept the terms and conditions</div>
+                    
+                    <button type="submit" class="btn submit-btn" style="width: 100%; margin-top: 20px;">
+                        <span class="btn-text">Create Account</span>
+                        <div class="loading-spinner"></div>
+                    </button>
+                </form>
+                
+                <div class="auth-divider">
+                    <span>or continue with</span>
+                </div>
+                
+                <div class="social-auth">
+                    <button class="social-btn google-btn">
+                        <i class="fab fa-google"></i> Google
+                    </button>
+                    <button class="social-btn facebook-btn">
+                        <i class="fab fa-facebook-f"></i> Facebook
+                    </button>
+                </div>
+                
+                <p class="auth-switch">Already have an account? <a href="#" class="switch-to-login">Sign in</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Modal -->
+    <div id="imageModal" class="image-modal">
+        <span class="close-modal">&times;</span>
+        <div class="modal-nav">
+            <button id="prevBtn"><i class="fas fa-chevron-left"></i></button>
+            <button id="nextBtn"><i class="fas fa-chevron-right"></i></button>
+        </div>
+        <div class="modal-content">
+            <img id="modalImage" src="" alt="">
+            <div class="modal-caption" id="modalCaption"></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <h3>Tepthida</h3>
+                    <p>You must be my missing source code, because everything finally compiles when you're with me. I don't need any patches—just you.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/share/1FYJbRDXJU/?mibextid=wwXIfr"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.tiktok.com/@rikirena0?_r=1&_t=ZS-91fTY6ieiNF"><i class="fa-brands fa-tiktok"></i></a>
+                        <a href="https://www.instagram.com/renaaa_riki?igsh=cXlxdjhuaDZvNXo0"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Company</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Careers</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Press</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Blog</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Affiliates</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Resources</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Free Images</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Stock Photo Guide</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> API</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Become a Contributor</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Help Center</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-col">
+                    <h3>Legal</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Terms of Service</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Privacy Policy</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Cookie Policy</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Licensing</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Copyright</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 Tepthida. All rights reserved. | Designed with <i class="fas fa-heart" style="color: var(--accent-color);"></i> | RONG Official</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Page Navigation
+        document.addEventListener('DOMContentLoaded', function() {
+            // Mobile Menu Functionality
+            const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+            const mobileMenu = document.querySelector('.mobile-menu');
+            const mobileMenuOverlay = document.querySelector('.mobile-menu-overlay');
+            const mobileMenuClose = document.querySelector('.mobile-menu-close');
+            const mobileSignInBtn = document.getElementById('mobileSignInBtn');
+            const mobileSignUpBtn = document.getElementById('mobileSignUpBtn');
+            
+            function openMobileMenu() {
+                mobileMenu.classList.add('active');
+                mobileMenuOverlay.classList.add('active');
+                document.body.classList.add('no-scroll');
+            }
+            
+            function closeMobileMenu() {
+                mobileMenu.classList.remove('active');
+                mobileMenuOverlay.classList.remove('active');
+                document.body.classList.remove('no-scroll');
+            }
+            
+            mobileMenuBtn.addEventListener('click', openMobileMenu);
+            mobileMenuClose.addEventListener('click', closeMobileMenu);
+            mobileMenuOverlay.addEventListener('click', closeMobileMenu);
+            
+            // Close mobile menu when clicking on a link
+            const mobileLinks = document.querySelectorAll('.mobile-menu a');
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', closeMobileMenu);
+            });
+            
+            // Mobile auth buttons
+            if (mobileSignInBtn) {
+                mobileSignInBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    closeMobileMenu();
+                    authModal.style.display = 'block';
+                    showLoginForm();
+                });
+            }
+            
+            if (mobileSignUpBtn) {
+                mobileSignUpBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    closeMobileMenu();
+                    authModal.style.display = 'block';
+                    showRegisterForm();
+                });
+            }
+            
+            // Page switching functionality
+            const pageLinks = document.querySelectorAll('[data-page]');
+            const pageContents = document.querySelectorAll('.page-content');
+            
+            function showPage(pageId) {
+                // Hide all pages
+                pageContents.forEach(page => {
+                    page.classList.remove('active');
+                });
+                
+                // Show selected page
+                const targetPage = document.getElementById(pageId);
+                if (targetPage) {
+                    targetPage.classList.add('active');
+                }
+                
+                // Update active state in navigation
+                pageLinks.forEach(link => {
+                    if (link.getAttribute('data-page') === pageId) {
+                        link.classList.add('active');
+                    } else {
+                        link.classList.remove('active');
+                    }
+                });
+                
+                // Scroll to top when switching pages
+                window.scrollTo(0, 0);
+            }
+            
+            // Add click event to page links
+            pageLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const pageId = this.getAttribute('data-page');
+                    showPage(pageId);
+                });
+            });
+            
+            // Dashboard tab functionality
+            const dashboardTabs = document.querySelectorAll('.dashboard-tab');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            dashboardTabs.forEach(tab => {
+                tab.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Remove active class from all tabs and contents
+                    dashboardTabs.forEach(t => t.classList.remove('active'));
+                    tabContents.forEach(c => c.classList.remove('active'));
+                    
+                    // Add active class to clicked tab
+                    this.classList.add('active');
+                    
+                    // Show corresponding content
+                    const tabId = this.getAttribute('data-tab');
+                    const targetTab = document.getElementById(tabId);
+                    if (targetTab) {
+                        targetTab.classList.add('active');
+                    }
+                });
+            });
+            
+            // Scroll Animation
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            const fadeInOnScroll = function() {
+                fadeElements.forEach(element => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    const elementVisible = 150;
+                    
+                    if (elementTop < window.innerHeight - elementVisible) {
+                        element.classList.add('visible');
+                    }
+                });
+            };
+            
+            // Initial check
+            fadeInOnScroll();
+            
+            // Check on scroll
+            window.addEventListener('scroll', fadeInOnScroll);
+            
+            // Filter buttons functionality
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                });
+            });
+            
+            // Testimonial slider
+            const testimonialCards = document.querySelectorAll('.testimonial-card');
+            const testimonialDots = document.querySelectorAll('.testimonial-dot');
+            let currentTestimonial = 0;
+            
+            function showTestimonial(index) {
+                testimonialCards.forEach(card => card.classList.remove('active'));
+                testimonialDots.forEach(dot => dot.classList.remove('active'));
+                
+                testimonialCards[index].classList.add('active');
+                testimonialDots[index].classList.add('active');
+                currentTestimonial = index;
+            }
+            
+            testimonialDots.forEach((dot, index) => {
+                dot.addEventListener('click', () => {
+                    showTestimonial(index);
+                });
+            });
+            
+            // Auto-rotate testimonials
+            setInterval(() => {
+                let nextTestimonial = (currentTestimonial + 1) % testimonialCards.length;
+                showTestimonial(nextTestimonial);
+            }, 5000);
+            
+            // Header scroll effect
+            window.addEventListener('scroll', function() {
+                const header = document.querySelector('header');
+                if (window.scrollY > 100) {
+                    header.style.background = 'rgba(255, 255, 255, 0.98)';
+                    header.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.1)';
+                } else {
+                    header.style.background = 'rgba(255, 255, 255, 0.95)';
+                    header.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.05)';
+                }
+            });
+            
+            // Image Modal Functionality
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            const modalCaption = document.getElementById('modalCaption');
+            const closeBtn = document.querySelector('.close-modal');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            
+            // Get all image elements
+            const images = document.querySelectorAll('.image-card img');
+            let currentImageIndex = 0;
+            
+            // Function to open modal with selected image
+            function openModal(index) {
+                currentImageIndex = index;
+                const img = images[index];
+                modalImg.src = img.getAttribute('data-src');
+                modalCaption.textContent = img.getAttribute('data-title');
+                modal.style.display = 'block';
+                document.body.style.overflow = 'hidden'; // Prevent scrolling
+            }
+            
+            // Add click event to each image
+            images.forEach((img, index) => {
+                img.addEventListener('click', () => {
+                    openModal(index);
+                });
+            });
+            
+            // Close modal
+            closeBtn.addEventListener('click', () => {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto'; // Re-enable scrolling
+            });
+            
+            // Close modal when clicking outside the image
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }
+            });
+            
+            // Navigation between images
+            prevBtn.addEventListener('click', () => {
+                currentImageIndex = (currentImageIndex - 1 + images.length) % images.length;
+                openModal(currentImageIndex);
+            });
+            
+            nextBtn.addEventListener('click', () => {
+                currentImageIndex = (currentImageIndex + 1) % images.length;
+                openModal(currentImageIndex);
+            });
+            
+            // Keyboard navigation
+            document.addEventListener('keydown', (e) => {
+                if (modal.style.display === 'block') {
+                    if (e.key === 'Escape') {
+                        modal.style.display = 'none';
+                        document.body.style.overflow = 'auto';
+                    } else if (e.key === 'ArrowLeft') {
+                        currentImageIndex = (currentImageIndex - 1 + images.length) % images.length;
+                        openModal(currentImageIndex);
+                    } else if (e.key === 'ArrowRight') {
+                        currentImageIndex = (currentImageIndex + 1) % images.length;
+                        openModal(currentImageIndex);
+                    }
+                }
+            });
+            
+            // Enhanced Form Functionality
+            // Password Toggle Functionality
+            function setupPasswordToggle(passwordInputId, toggleButtonId) {
+                const passwordInput = document.getElementById(passwordInputId);
+                const toggleButton = document.getElementById(toggleButtonId);
+                
+                if (passwordInput && toggleButton) {
+                    toggleButton.addEventListener('click', function() {
+                        const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                        passwordInput.setAttribute('type', type);
+                        
+                        // Toggle eye icon
+                        const icon = this.querySelector('i');
+                        if (type === 'text') {
+                            icon.classList.remove('fa-eye');
+                            icon.classList.add('fa-eye-slash');
+                        } else {
+                            icon.classList.remove('fa-eye-slash');
+                            icon.classList.add('fa-eye');
+                        }
+                    });
+                }
+            }
+            
+            // Set up password toggles
+            setupPasswordToggle('loginPassword', 'loginPasswordToggle');
+            setupPasswordToggle('registerPassword', 'registerPasswordToggle');
+            setupPasswordToggle('registerConfirmPassword', 'confirmPasswordToggle');
+            
+            // Enhanced Password Strength Indicator
+            const passwordInput = document.getElementById('registerPassword');
+            const strengthFill = document.querySelector('.strength-fill');
+            const strengthValue = document.getElementById('strengthValue');
+            
+            if (passwordInput && strengthFill && strengthValue) {
+                passwordInput.addEventListener('input', function() {
+                    const password = this.value;
+                    const strength = calculatePasswordStrength(password);
+                    
+                    strengthFill.style.width = strength.percentage + '%';
+                    strengthFill.style.backgroundColor = strength.color;
+                    strengthValue.textContent = strength.text;
+                    strengthValue.style.color = strength.color;
+                    
+                    // Update requirement indicators
+                    updateRequirementIndicators(password);
+                });
+            }
+            
+            function updateRequirementIndicators(password) {
+                const requirements = {
+                    length: password.length >= 8,
+                    uppercase: /[A-Z]/.test(password),
+                    lowercase: /[a-z]/.test(password),
+                    number: /[0-9]/.test(password),
+                    special: /[^A-Za-z0-9]/.test(password)
+                };
+                
+                Object.keys(requirements).forEach(req => {
+                    const element = document.getElementById(`req-${req}`);
+                    if (element) {
+                        const icon = element.querySelector('i');
+                        if (requirements[req]) {
+                            element.classList.add('met');
+                            element.classList.remove('unmet');
+                            icon.classList.remove('fa-circle', 'fa-times-circle');
+                            icon.classList.add('fa-check-circle');
+                        } else {
+                            element.classList.remove('met');
+                            element.classList.add('unmet');
+                            icon.classList.remove('fa-check-circle', 'fa-times-circle');
+                            icon.classList.add('fa-circle');
+                        }
+                    }
+                });
+            }
+            
+            function calculatePasswordStrength(password) {
+                let score = 0;
+                
+                // Length check
+                if (password.length >= 8) score++;
+                if (password.length >= 12) score++;
+                
+                // Character variety
+                if (/[a-z]/.test(password)) score++;
+                if (/[A-Z]/.test(password)) score++;
+                if (/[0-9]/.test(password)) score++;
+                if (/[^A-Za-z0-9]/.test(password)) score++;
+                
+                // Determine strength
+                if (password.length === 0) {
+                    return { percentage: 0, color: '#f0f0f0', text: 'None' };
+                } else if (score <= 2) {
+                    return { percentage: 25, color: '#FF6584', text: 'Weak' };
+                } else if (score <= 4) {
+                    return { percentage: 50, color: '#FFB74D', text: 'Fair' };
+                } else if (score <= 5) {
+                    return { percentage: 75, color: '#4CAF50', text: 'Good' };
+                } else {
+                    return { percentage: 100, color: '#2E7D32', text: 'Strong' };
+                }
+            }
+            
+            // Real-time Form Validation
+            function setupFormValidation(formId) {
+                const form = document.getElementById(formId);
+                if (!form) return;
+                
+                const inputs = form.querySelectorAll('input, textarea, select');
+                
+                inputs.forEach(input => {
+                    // Validate on input
+                    input.addEventListener('input', function() {
+                        validateField(this);
+                    });
+                    
+                    // Validate on blur
+                    input.addEventListener('blur', function() {
+                        validateField(this);
+                    });
+                });
+                
+                // Validate on form submission
+                form.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    
+                    let isValid = true;
+                    inputs.forEach(input => {
+                        if (!validateField(input)) {
+                            isValid = false;
+                        }
+                    });
+                    
+                    if (isValid) {
+                        submitForm(form);
+                    }
+                });
+            }
+            
+            function validateField(field) {
+                const formGroup = field.closest('.form-group');
+                const errorMessage = formGroup.querySelector('.error-message');
+                const successMessage = formGroup.querySelector('.success-message');
+                
+                // Reset states
+                formGroup.classList.remove('error', 'success');
+                
+                // Check if field is required and empty
+                if (field.hasAttribute('required') && !field.value.trim()) {
+                    formGroup.classList.add('error');
+                    return false;
+                }
+                
+                // Email validation
+                if (field.type === 'email' && field.value.trim()) {
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (!emailRegex.test(field.value.trim())) {
+                        formGroup.classList.add('error');
+                        return false;
+                    } else {
+                        formGroup.classList.add('success');
+                    }
+                }
+                
+                // Password confirmation validation
+                if (field.id === 'registerConfirmPassword' && field.value.trim()) {
+                    const password = document.getElementById('registerPassword').value;
+                    if (field.value !== password) {
+                        formGroup.classList.add('error');
+                        return false;
+                    } else {
+                        formGroup.classList.add('success');
+                    }
+                }
+                
+                // Checkbox validation
+                if (field.type === 'checkbox' && field.hasAttribute('required') && !field.checked) {
+                    formGroup.classList.add('error');
+                    return false;
+                }
+                
+                return true;
+            }
+            
+            function submitForm(form) {
+                const submitBtn = form.querySelector('.submit-btn');
+                
+                // Show loading state
+                submitBtn.classList.add('loading');
+                form.classList.add('form-submitting');
+                
+                // Simulate API call
+                setTimeout(() => {
+                    // Hide loading state
+                    submitBtn.classList.remove('loading');
+                    form.classList.remove('form-submitting');
+                    
+                    // Show success message
+                    showFormSuccess(form);
+                    
+                    // Reset form
+                    setTimeout(() => {
+                        form.reset();
+                        // Remove success state from all form groups
+                        const formGroups = form.querySelectorAll('.form-group');
+                        formGroups.forEach(group => {
+                            group.classList.remove('success');
+                        });
+                    }, 2000);
+                }, 2000);
+            }
+            
+            function showFormSuccess(form) {
+                // Create success message element
+                const successDiv = document.createElement('div');
+                successDiv.className = 'form-success';
+                successDiv.innerHTML = `
+                    <i class="fas fa-check-circle"></i>
+                    <h3>Thank You!</h3>
+                    <p>Your message has been sent successfully.</p>
+                `;
+                
+                // Replace form with success message
+                form.style.display = 'none';
+                form.parentNode.insertBefore(successDiv, form);
+                
+                // Restore form after 3 seconds
+                setTimeout(() => {
+                    successDiv.remove();
+                    form.style.display = 'block';
+                }, 3000);
+            }
+            
+            // Initialize form validation
+            setupFormValidation('loginFormElement');
+            setupFormValidation('registerFormElement');
+            setupFormValidation('contactForm');
+            
+            // Additional validation for password match
+            const confirmPassword = document.getElementById('registerConfirmPassword');
+            if (confirmPassword) {
+                confirmPassword.addEventListener('input', function() {
+                    const password = document.getElementById('registerPassword').value;
+                    const formGroup = this.closest('.form-group');
+                    
+                    if (this.value && this.value !== password) {
+                        formGroup.classList.add('error');
+                        formGroup.classList.remove('success');
+                    } else if (this.value && this.value === password) {
+                        formGroup.classList.remove('error');
+                        formGroup.classList.add('success');
+                    } else {
+                        formGroup.classList.remove('error', 'success');
+                    }
+                });
+            }
+            
+            // Terms checkbox validation
+            const termsCheckbox = document.getElementById('acceptTerms');
+            if (termsCheckbox) {
+                termsCheckbox.addEventListener('change', function() {
+                    const formGroup = this.closest('.checkbox-container').parentNode;
+                    const errorMessage = formGroup.querySelector('.error-message');
+                    
+                    if (!this.checked) {
+                        errorMessage.style.display = 'block';
+                    } else {
+                        errorMessage.style.display = 'none';
+                    }
+                });
+            }
+            
+            // Auth Modal Functionality
+            const authModal = document.getElementById('authModal');
+            const loginForm = document.getElementById('loginForm');
+            const registerForm = document.getElementById('registerForm');
+            const closeAuthModal = document.querySelector('.close-auth-modal');
+            const switchToRegister = document.querySelector('.switch-to-register');
+            const switchToLogin = document.querySelector('.switch-to-login');
+            const signInBtn = document.getElementById('signInBtn');
+            const signUpBtn = document.getElementById('signUpBtn');
+            
+            // Open modal when clicking sign in/up buttons
+            if (signInBtn) {
+                signInBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    authModal.style.display = 'block';
+                    showLoginForm();
+                });
+            }
+            
+            if (signUpBtn) {
+                signUpBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    authModal.style.display = 'block';
+                    showRegisterForm();
+                });
+            }
+            
+            // Close modal
+            closeAuthModal.addEventListener('click', function() {
+                authModal.style.display = 'none';
+            });
+            
+            // Close modal when clicking outside
+            window.addEventListener('click', function(e) {
+                if (e.target === authModal) {
+                    authModal.style.display = 'none';
+                }
+            });
+            
+            // Switch between login and register forms
+            if (switchToRegister) {
+                switchToRegister.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    showRegisterForm();
+                });
+            }
+            
+            if (switchToLogin) {
+                switchToLogin.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    showLoginForm();
+                });
+            }
+            
+            // Form switching functions
+            function showLoginForm() {
+                loginForm.classList.add('active');
+                registerForm.classList.remove('active');
+            }
+            
+            function showRegisterForm() {
+                registerForm.classList.add('active');
+                loginForm.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
